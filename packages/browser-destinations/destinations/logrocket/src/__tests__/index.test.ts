@@ -1,6 +1,6 @@
 import { Analytics, Context } from '@segment/analytics-next'
 import plugins, { destination } from '../index'
-import { mockWorkerAndXMLHttpRequest, subscriptions } from '../test_utilities'
+import { subscriptions } from '../test_utilities'
 import Logrocket from 'logrocket'
 
 jest.mock('logrocket')
@@ -8,8 +8,9 @@ jest.mock('logrocket')
 const appID = 'log/rocket'
 
 describe('Logrocket', () => {
-  beforeAll(mockWorkerAndXMLHttpRequest)
-  afterAll(jest.restoreAllMocks)
+  afterEach(() => {
+    Reflect.deleteProperty(window, '_LRLogger')
+  })
 
   test('can load', async () => {
     const [event] = await plugins({

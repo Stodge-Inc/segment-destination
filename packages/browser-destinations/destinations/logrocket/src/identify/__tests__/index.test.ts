@@ -1,13 +1,16 @@
 import { Analytics, Context } from '@segment/analytics-next'
 import plugins from '../../index'
 import LogRocket from 'logrocket'
-import { identifySubscription, mockWorkerAndXMLHttpRequest } from '../../test_utilities'
+import { identifySubscription } from '../../test_utilities'
+
+jest.mock('logrocket')
 
 describe('Logrocket.identify', () => {
   const settings = { appID: 'log/rocket' }
 
-  beforeAll(mockWorkerAndXMLHttpRequest)
-  afterAll(jest.restoreAllMocks)
+  afterEach(() => {
+    Reflect.deleteProperty(window, '_LRLogger')
+  })
 
   const traits = {
     goodbye: 'moon'

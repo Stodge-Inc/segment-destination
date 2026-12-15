@@ -1,11 +1,14 @@
 import { Analytics, Context } from '@segment/analytics-next'
 import plugins from '../../index'
 import LogRocket from 'logrocket'
-import { mockWorkerAndXMLHttpRequest, trackSubscription } from '../../test_utilities'
+import { trackSubscription } from '../../test_utilities'
+
+jest.mock('logrocket')
 
 describe('Logrocket.track', () => {
-  beforeAll(mockWorkerAndXMLHttpRequest)
-  afterAll(jest.restoreAllMocks)
+  afterEach(() => {
+    Reflect.deleteProperty(window, '_LRLogger')
+  })
   it('sends track events to logrocket', async () => {
     const [event] = await plugins({ appID: 'log/rocket', subscriptions: [trackSubscription] })
 
